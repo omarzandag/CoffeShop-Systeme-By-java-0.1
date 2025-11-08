@@ -8,7 +8,6 @@ import java.util.Scanner;
 
 public class CommandeServiceTest {
 
-    CommandeService commandeService = new CommandeService();
 
     public static void init(){
         Product product1 = new Product(1,"MILK",5);
@@ -25,22 +24,16 @@ public class CommandeServiceTest {
         ProductList.add(product5);
         ProductList.add(product6);
 
-        System.out.println("List of products is: ");
-        for(Product p : ProductList){
-            System.out.println(p.getId() + " - " + p.getName() + " - " + p.getPrice() + " $");
-        }
-        System.out.println("7 - valide commande ");
-        System.out.println("8 - Exit ");
+        
     }
 
     public static void main(String[] args){
-        Scanner sc = new Scanner(System.in);
+        
         init();
         int x = 0;
         while(x != 8){
             System.out.println("enter the num of products : ");
             init();
-            x = sc.nextInt();
         }
     }
 

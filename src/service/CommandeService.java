@@ -2,13 +2,30 @@ package service;
 
 import entity.Commande;
 import entity.Product;
-
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Scanner;
 
 public class CommandeService {
 
+    public List<Product> setitems(int id ,List<Product> products){
+        List<Product> pp = new ArrayList<>();
+       for (Product p : products) {
+        if(p.getId()==id){
+            pp.add(p);
+        }else{
+            System.out.println("invalide Product number !!!");
+        }
+       }
+        return pp;
+    }
+
+
+    public void addProducts(List<Product> products , Commande cmd){
+        cmd.setProducts(products);    
+    }
+    
+
+    
     public double CalculateTotalprice(Commande cmd) {
         Commande commande = new Commande();
         List<Product> productsList = commande.getProducts();
@@ -19,15 +36,7 @@ public class CommandeService {
         return totalprice;
     }
 
-    public int additem(int p ,List<Product> products,Commande cmd) {
-        if()
-        return 1;
-    }
-
-
-
-
-
+   
 
 
 
